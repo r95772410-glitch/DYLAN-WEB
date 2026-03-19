@@ -1,0 +1,30 @@
+:root { --bg: #323437; --main: #e2b714; --sub: #646669; --text: #d1d0c5; --err: #ca4754; }
+
+body { background: var(--bg); color: var(--text); font-family: 'Roboto Mono', monospace; margin: 0; }
+#app { display: flex; flex-direction: column; align-items: center; padding-top: 5vh; }
+
+/* 导航 */
+.mode-switcher { margin-bottom: 2rem; display: flex; gap: 10px; }
+.mode-switcher button { 
+    background: none; border: 1px solid var(--sub); color: var(--sub); 
+    padding: 5px 15px; cursor: pointer; transition: 0.3s;
+}
+.mode-switcher button:hover { border-color: var(--main); color: var(--main); }
+
+/* 打字区域 */
+#typing-box { position: relative; width: 800px; font-size: 1.5rem; line-height: 2rem; }
+#display-content { display: flex; flex-wrap: wrap; }
+#caret { 
+    position: absolute; width: 2px; height: 1.5rem; background: var(--main); 
+    transition: 0.1s; top: 0; left: 0;
+}
+
+/* Rain & Flash 特殊样式 */
+#special-canvas { 
+    position: absolute; top: 150px; left: 50%; transform: translateX(-50%);
+    border: 1px solid var(--sub);
+}
+.hidden { display: none !important; }
+.char { position: relative; }
+.correct { color: var(--text); }
+.incorrect { color: var(--err); text-decoration: underline; }

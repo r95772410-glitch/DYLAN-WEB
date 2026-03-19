@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>MonkeyType Ultra</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+    <div id="app">
+        <nav class="mode-switcher">
+            <button onclick="switchMode('classic')">经典</button>
+            <button onclick="switchMode('library')">书架</button>
+            <button onclick="switchMode('rain')">雨码</button>
+            <button onclick="switchMode('flash')">闪现</button>
+        </nav>
+
+        <div id="game-area">
+            <div class="stats-bar">
+                <span id="wpm-display">WPM: 0</span>
+                <span id="timer-display">30s</span>
+            </div>
+
+            <div id="library-menu" class="hidden">
+                <select id="article-select" onchange="loadArticle()">
+                    <option value="">-- 选择文章 --</option>
+                    <option value="pioneer">《先驱者》- 科技散文</option>
+                    <option value="code">《干净代码》- 技术短评</option>
+                </select>
+            </div>
+
+            <div id="typing-box">
+                <div id="caret"></div>
+                <div id="display-content"></div>
+                <input type="text" id="hidden-input" autofocus>
+            </div>
+            
+            <canvas id="special-canvas" class="hidden"></canvas>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
